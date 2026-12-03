@@ -1,14 +1,4 @@
 # DeepSafe
-
-**Enterprise-grade deepfake detection across image, video, and audio.**
-
-[![CI](https://github.com/siddharthksah/DeepSafe/actions/workflows/ci.yml/badge.svg)](https://github.com/siddharthksah/DeepSafe/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.9](https://img.shields.io/badge/python-3.9-blue.svg)](https://www.python.org/downloads/)
-[![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com/)
-[![Dataset on HF](https://img.shields.io/badge/HuggingFace-Dataset-orange)](https://huggingface.co/datasets/siddharthksah/DeepSafe-benchmark)
-[![Weights on HF](https://img.shields.io/badge/HuggingFace-Weights-orange)](https://huggingface.co/siddharthksah/deepsafe-weights)
-
 > ### Does any of this actually work?
 >
 > We ran 24 detectors against 411 AI generators to find out. They catch
@@ -140,29 +130,6 @@ See [docs/adding-a-model.md](docs/adding-a-model.md) for the full guide.
 
 ---
 
-## Retraining the Ensemble
-
-After adding or removing models, retrain the stacking meta-learner:
-
-```bash
-# Full pipeline: run inference on benchmark dataset + train meta-learner
-make retrain MEDIA_TYPE=image
-
-# With Optuna hyperparameter search
-make retrain MEDIA_TYPE=image OPTIMIZER=optuna TRIALS=100
-
-# Re-train from existing features (skip inference)
-make eval MEDIA_TYPE=image
-```
-
-The pipeline health-checks all active models, generates a feature matrix from the [benchmark dataset](https://huggingface.co/datasets/siddharthksah/DeepSafe-benchmark), trains 8 classifiers (LogReg, RF, GBM, SVM, KNN, NB, XGBoost, LightGBM), and deploys the best performer.
-
----
-
-## Benchmark Dataset
-
-A balanced multi-modal benchmark is available on [HuggingFace](https://huggingface.co/datasets/siddharthksah/DeepSafe-benchmark):
-
 | Modality | Real | Fake | Total | Generators |
 |----------|------|------|-------|------------|
 | Images | 2,000 | 2,000 | 4,000 | DALL-E 2/3, Midjourney v5/6/7, Stable Diffusion 1.x/2/3/XL, Flux, GPT Image, Grok, Imagen 3/4, and 20+ more |
@@ -274,40 +241,3 @@ DeepSafe/
   <img src="docs/images/dashboard_2.png" alt="Analysis" width="45%">
   <img src="docs/images/dashboard_3.png" alt="Results" width="45%">
 </div>
-
----
-
-## Contributing
-
-We welcome contributions. See [CONTRIBUTING.md](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
-
-The easiest way to contribute is adding a new detection model. See [docs/adding-a-model.md](docs/adding-a-model.md).
-
----
-
-## License
-
-MIT License. See [LICENSE](LICENSE).
-
----
-
-## Credits
-
-DeepSafe integrates the following open-source research:
-
-- **NPR Deepfake**: Chuangchuang Tan et al. ([GitHub](https://github.com/chuangchuangtan/NPR-DeepfakeDetection))
-- **UniversalFakeDetect**: Utkarsh Ojha, Yuheng Li, Yong Jae Lee ([GitHub](https://github.com/WisconsinAIVision/UniversalFakeDetect))
-- **Cross-Efficient ViT**: Davide Coccomini et al. ([GitHub](https://github.com/davide-coccomini/Combining-EfficientNet-and-Vision-Transformers-for-Video-Deepfake-Detection))
-- **CLIP**: Alec Radford et al., OpenAI ([GitHub](https://github.com/openai/CLIP))
-
-## Citation
-
-```bibtex
-@misc{deepsafe,
-  author = {Siddharth Kumar},
-  title = {DeepSafe: Enterprise-Grade Deepfake Detection Platform},
-  year = {2025},
-  publisher = {GitHub},
-  url = {https://github.com/siddharthksah/DeepSafe}
-}
-```
