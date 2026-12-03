@@ -53,7 +53,7 @@ Every model container exposes two endpoints: `GET /health` and `POST /predict`. 
 ## Quick Start
 
 ```bash
-git clone https://github.com/siddharthksah/DeepSafe.git
+git clone
 cd DeepSafe
 make start
 ```
