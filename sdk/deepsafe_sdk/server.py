@@ -101,12 +101,19 @@ def create_app(manifest: ModelManifest, model_dir: str) -> FastAPI:
             "model_loaded": instance.is_loaded,
         }
 
+
     @app.post("/predict")
     async def predict(input_data: InputModel):
         try:
             media_data = getattr(input_data, data_field)
             result = instance.safe_predict(media_data, input_data.threshold)
-            return result.model_dump(by_alias=True)
+
+            # Support both Pydantic v1 and v2
+            if hasattr(result, "model_dump"):
+                return result.model_dump(by_alias=True)
+            else:
+                return result.dict(by_alias=True)
+
         except ValueError as e:
             raise HTTPException(status_code=400, detail=str(e))
         except RuntimeError as e:

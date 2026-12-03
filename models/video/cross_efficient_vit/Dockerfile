@@ -29,8 +29,19 @@ RUN pip install --no-cache-dir \
 RUN pip install --no-cache-dir opencv-python-headless
 
 COPY models/video/cross_efficient_vit/requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r /app/requirements.txt
+RUN python -m pip install --no-cache-dir \
+    --default-timeout=300 \
+    --retries=10 \
+    -r /app/requirements.txt
 
+# Explicitly install OpenCV
+RUN python -m pip install --no-cache-dir \
+    --default-timeout=300 \
+    --retries=10 \
+    opencv-python-headless==4.10.0.84
+
+# Verify OpenCV installation during image build
+RUN python -c "import cv2; print('OpenCV installed:', cv2.__version__)"
 COPY models/video/cross_efficient_vit/ /app/model/
 
 WORKDIR /app/model
